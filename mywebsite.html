@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bravo Foods Kamra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,500;0,700;1,300;1,500;1,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --o:#E8741A;
+  --od:#C05C0E;
+  --os:#F5A05A;
+  --op:#FEF3E8;
+  --ow:#FDF8F2;
+  --ink:#17100A;
+  --bark:#3D2008;
+  --clay:#7A4E2A;
+  --sand:#B8905A;
+  --mist:#F4EDE3;
+  --white:#FFFFFF;
+  --border:rgba(232,116,26,.13);
+  --bl:rgba(232,116,26,.07);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--ow);color:var(--ink);overflow-x:hidden}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:var(--os);border-radius:3px}
+img{display:block}
+
+/* ── NAV ── */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:800;
+  height:68px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 5vw;
+  background:rgba(253,248,242,.96);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow .3s;
+}
+.nav.up{box-shadow:0 4px 28px rgba(0,0,0,.06)}
+.brand{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.brand b{color:var(--o)}
+.links{display:flex;gap:2rem;list-style:none}
+.links a{font-size:.78rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--clay);text-decoration:none;transition:color .2s}
+.links a:hover{color:var(--o)}
+.ncta{background:var(--o);color:#fff;padding:9px 22px;border-radius:5px;font-size:.77rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;transition:background .2s}
+.ncta:hover{background:var(--od)}
+
+/* ── HERO ── */
+.hero{
+  height:100vh;min-height:640px;
+  position:relative;overflow:hidden;
+  display:flex;align-items:flex-end;
+}
+.hbg{position:absolute;inset:0;background:#17100A}
+.hbg img{width:100%;height:100%;object-fit:cover;opacity:.5;transition:opacity 1s}
+.hbg::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(23,16,10,.94) 0%,rgba(23,16,10,.45) 45%,rgba(23,16,10,.1) 100%)}
+.hcontent{position:relative;z-index:2;padding:0 5vw 86px;max-width:720px}
+.htag{display:inline-flex;align-items:center;gap:8px;background:rgba(232,116,26,.18);border:1px solid rgba(232,116,26,.35);padding:5px 14px;border-radius:4px;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--os);margin-bottom:1.3rem}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(3rem,7vw,6.2rem);font-weight:700;line-height:1.04;color:#fff;letter-spacing:-.025em;margin-bottom:1.1rem}
+.hero h1 i{color:var(--os);font-style:italic}
+.hdesc{font-size:.97rem;line-height:1.8;color:rgba(255,255,255,.62);max-width:500px;margin-bottom:2.4rem}
+.hbtns{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.bp{background:var(--o);color:#fff;padding:13px 30px;border-radius:5px;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;box-shadow:0 8px 26px rgba(232,116,26,.38);transition:background .2s,transform .15s}
+.bp:hover{background:var(--od);transform:translateY(-2px)}
+.bo{border:1.5px solid rgba(255,255,255,.32);color:#fff;padding:12px 26px;border-radius:5px;font-size:.82rem;font-weight:500;text-decoration:none;transition:border-color .2s,background .2s}
+.bo:hover{border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.07)}
+.hside{position:absolute;right:5vw;bottom:86px;z-index:2;display:flex;flex-direction:column;gap:1rem}
+.hpill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);border-radius:10px;padding:.9rem 1.3rem;text-align:center}
+.hpill .big{font-family:'Fraunces',serif;font-size:1.9rem;font-weight:700;color:#fff;line-height:1}
+.hpill .sm{font-size:.65rem;color:rgba(255,255,255,.5);letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+
+/* ── TICKER ── */
+.ticker{background:var(--o);overflow:hidden;padding:12px 0}
+.ttrack{display:flex;width:max-content;animation:ticker 35s linear infinite}
+.titem{display:flex;align-items:center;gap:.7rem;padding:0 2.2rem;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;white-space:nowrap}
+.tdot{width:3px;height:3px;background:rgba(255,255,255,.4);border-radius:50%}
+
+/* ── SECTION SETUP ── */
+.sec{padding:88px 5vw}
+.sec-w{background:var(--white)}
+.sec-m{background:var(--mist)}
+.sec-d{background:var(--ink)}
+.ey{font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--o);display:block;margin-bottom:.8rem}
+.ey-l{color:var(--os)}
+.h2{font-family:'Fraunces',serif;font-size:clamp(1.9rem,3.6vw,3.1rem);font-weight:700;line-height:1.12;letter-spacing:-.02em}
+.h2 i{color:var(--o);font-style:italic}
+.h2-l{color:#fff}
+.h2-l i{color:var(--os)}
+.body-t{font-size:.94rem;line-height:1.85;color:var(--clay);margin-top:.9rem;max-width:540px}
+
+/* ── ABOUT ── */
+.about-g{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.about-imgs{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.about-imgs img{width:100%;border-radius:11px;object-fit:cover}
+.ai-tall{grid-row:1/3;height:420px}
+.ai-sq{height:200px}
+.rpill{position:absolute;bottom:14px;right:14px;background:#fff;border-radius:10px;padding:11px 16px;box-shadow:0 10px 32px rgba(0,0,0,.13);display:flex;align-items:center;gap:10px}
+.rpill .rn{font-family:'Fraunces',serif;font-size:2.2rem;font-weight:700;color:var(--o);line-height:1}
+.rpill .ri .rs{color:var(--o);font-size:.78rem}
+.rpill .ri .rl{font-size:.68rem;color:var(--clay);margin-top:2px}
+.about-text .h2{margin-bottom:1rem}
+.about-text p{font-size:.93rem;line-height:1.85;color:var(--clay);margin-bottom:.9rem}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.6rem}
+.fi{display:flex;align-items:flex-start;gap:9px}
+.fic{width:32px;height:32px;border-radius:7px;background:var(--op);display:flex;align-items:center;justify-content:center;font-size:.88rem;flex-shrink:0;margin-top:1px}
+.fit strong{font-size:.82rem;font-weight:600;color:var(--ink);display:block}
+.fit span{font-size:.73rem;color:var(--clay)}
+
+/* ── MENU SECTION ── */
+.menu-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.8rem;flex-wrap:wrap;gap:1.4rem}
+.menu-btn{background:var(--o);color:#fff;padding:11px 26px;border-radius:5px;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:none;cursor:pointer;transition:background .2s;font-family:'Outfit',sans-serif}
+.menu-btn:hover{background:var(--od)}
+
+/* food grid - images only, no names, no prices */
+.food-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fc{border-radius:13px;overflow:hidden;position:relative;cursor:default;aspect-ratio:1;background:var(--mist)}
+.fc img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.fc:hover img{transform:scale(1.06)}
+
+/* menu list - names only */
+.menu-list-wrap{margin-top:3.5rem}
+.ml-head{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:600;color:var(--bark);margin-bottom:1.2rem;letter-spacing:-.01em}
+.ml-head i{color:var(--o);font-style:italic}
+.ml-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem 2.5rem}
+.ml-item{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--bl);font-size:.85rem;color:var(--clay);font-weight:500}
+.ml-item::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--o);flex-shrink:0}
+
+/* ── GALLERY ── */
+.gal-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:270px 270px;gap:11px;margin-top:2.8rem}
+.gi{overflow:hidden;border-radius:12px;cursor:pointer;position:relative}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gi:hover img{transform:scale(1.05)}
+.gi::after{content:'';position:absolute;inset:0;background:transparent;transition:background .3s}
+.gi:hover::after{background:rgba(23,16,10,.12)}
+.gi.r2{grid-row:1/3}
+
+/* ── REVIEWS ── */
+.rev-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.8rem;flex-wrap:wrap;gap:1.4rem}
+.rscore{display:flex;align-items:center;gap:1.3rem;background:var(--op);border:1.5px solid var(--border);border-radius:11px;padding:1.1rem 1.8rem}
+.rbig{font-family:'Fraunces',serif;font-size:3.4rem;font-weight:700;color:var(--o);line-height:1}
+.rdet .rstar{color:var(--o);font-size:.85rem;letter-spacing:2px}
+.rdet p{font-size:.73rem;color:var(--clay);margin-top:4px}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.rc{background:var(--white);border-radius:13px;border:1.5px solid var(--bl);padding:1.7rem;transition:transform .2s,box-shadow .2s}
+.rc:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(0,0,0,.07)}
+.rcs{color:var(--o);font-size:.82rem;letter-spacing:2px;margin-bottom:.9rem}
+.rct{font-size:.88rem;line-height:1.75;color:var(--clay);font-style:italic;margin-bottom:1.3rem}
+.rct::before{content:'\201C';font-family:'Fraunces',serif;font-size:2.3rem;color:var(--os);line-height:0;vertical-align:-.55rem;margin-right:3px}
+.rav{display:flex;align-items:center;gap:11px}
+.ravic{width:38px;height:38px;border-radius:50%;background:var(--op);display:flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:700;color:var(--o);flex-shrink:0}
+.ravn{font-size:.85rem;font-weight:600;color:var(--ink)}
+.ravs{font-size:.7rem;color:var(--sand);margin-top:2px}
+
+/* ── INFO DARK ── */
+.info-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.8rem}
+.ic{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:1.9rem;transition:background .2s}
+.ic:hover{background:rgba(255,255,255,.08)}
+.icn{font-size:1.6rem;margin-bottom:.9rem;display:block}
+.ic h3{font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:.7rem}
+.ic p{font-size:.9rem;color:rgba(255,255,255,.78);line-height:1.7}
+.ic a{color:var(--os);text-decoration:none;font-weight:600}
+.opill{display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,.15);color:#34D399;border:1px solid rgba(16,185,129,.3);padding:4px 12px;border-radius:20px;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-top:.7rem}
+.odot{width:6px;height:6px;border-radius:50%;background:#34D399;animation:pulse 2s ease infinite}
+.hrows{margin-top:.2rem}
+.hr{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.78rem}
+.hr:last-child{border:none}
+.hr span:first-child{color:rgba(255,255,255,.45)}
+.hr span:last-child{color:rgba(255,255,255,.82);font-weight:600}
+
+/* ── MAP ── */
+.mwrap{display:grid;grid-template-columns:1fr 360px;border-radius:15px;overflow:hidden;box-shadow:0 18px 55px rgba(0,0,0,.1);margin-top:2.8rem}
+.mwrap iframe{width:100%;height:450px;border:none;display:block}
+.mside{background:var(--ink);padding:2.8rem 2.3rem;display:flex;flex-direction:column;justify-content:center;gap:1.8rem}
+.md h4{font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:.5rem}
+.md p{font-size:.9rem;color:rgba(255,255,255,.78);line-height:1.65}
+.md a{color:var(--os);text-decoration:none;font-weight:600}
+.mdir{display:block;background:var(--o);color:#fff;padding:13px 22px;border-radius:7px;text-align:center;font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;transition:background .2s}
+.mdir:hover{background:var(--od)}
+
+/* ── SERVICES ── */
+.sv-g{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin-top:2.8rem}
+.sv{background:var(--white);border-radius:11px;padding:1.4rem;border:1.5px solid var(--bl);text-align:center;transition:transform .2s,box-shadow .2s}
+.sv:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(232,116,26,.1)}
+.sv .si{font-size:1.6rem;margin-bottom:.7rem;display:block}
+.sv h4{font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:.3rem}
+.sv p{font-size:.72rem;color:var(--clay);line-height:1.55}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);padding:65px 5vw 28px;border-top:1px solid rgba(255,255,255,.05)}
+.ftop{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3vw;padding-bottom:2.8rem;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:1.8rem}
+.fb .brand{color:rgba(255,255,255,.88)}
+.fb p{font-size:.82rem;color:rgba(255,255,255,.38);margin-top:.9rem;line-height:1.7;max-width:240px}
+.fc2 h4{font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:1rem}
+.fc2 ul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.fc2 ul li a{color:rgba(255,255,255,.58);text-decoration:none;font-size:.83rem;transition:color .2s}
+.fc2 ul li a:hover{color:var(--os)}
+.fbot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.fbot p{font-size:.72rem;color:rgba(255,255,255,.22)}
+.srow{display:flex;gap:.7rem}
+.sb{width:34px;height:34px;border-radius:7px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:.82rem;color:rgba(255,255,255,.55);transition:all .2s}
+.sb:hover{background:var(--o);border-color:var(--o);color:#fff}
+
+/* ── MENU OVERLAY ── */
+.movl{
+  position:fixed;inset:0;z-index:2000;
+  display:flex;align-items:center;justify-content:center;
+  pointer-events:none;
+}
+.movl-bg{
+  position:absolute;inset:0;
+  background:rgba(17,10,4,.0);
+  backdrop-filter:blur(0px);
+  transition:background .45s ease,backdrop-filter .45s ease;
+}
+.movl.open .movl-bg{background:rgba(17,10,4,.88);backdrop-filter:blur(14px);pointer-events:all}
+.movl-box{
+  position:relative;z-index:2;
+  width:92vw;max-width:1160px;
+  max-height:88vh;
+  border-radius:16px;overflow:hidden;
+  display:flex;flex-direction:column;
+  transform:translateY(40px) scale(.96);opacity:0;
+  transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .45s ease;
+  pointer-events:none;
+}
+.movl.open .movl-box{transform:translateY(0) scale(1);opacity:1;pointer-events:all}
+.movl-close{
+  position:absolute;top:16px;right:18px;z-index:10;
+  background:rgba(0,0,0,.45);border:none;color:#fff;
+  width:38px;height:38px;border-radius:50%;font-size:1.2rem;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.movl-close:hover{background:var(--o)}
+.movl-imgs{overflow-y:auto;display:flex;flex-direction:column;gap:0;background:#111}
+.movl-imgs img{width:100%;display:block}
+.movl-label{background:var(--ink);padding:.7rem 1.4rem;text-align:center;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);font-weight:600}
+
+/* ── LIGHTBOX ── */
+.lb{display:none;position:fixed;inset:0;z-index:1500;background:rgba(0,0,0,.9);backdrop-filter:blur(12px);align-items:center;justify-content:center}
+.lb.open{display:flex}
+.lb img{max-width:90vw;max-height:90vh;border-radius:8px}
+.lbc{position:absolute;top:22px;right:26px;background:none;border:none;color:#fff;font-size:1.9rem;cursor:pointer;opacity:.6;transition:opacity .2s}
+.lbc:hover{opacity:1}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.rv.in{opacity:1;transform:translateY(0)}
+
+/* ── ANIMATIONS ── */
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .about-imgs{display:none}
+  .rev-grid{grid-template-columns:1fr}
+  .info-g{grid-template-columns:1fr}
+  .mwrap{grid-template-columns:1fr}
+  .food-grid{grid-template-columns:repeat(3,1fr)}
+  .ml-cols{grid-template-columns:1fr 1fr}
+  .sv-g{grid-template-columns:repeat(2,1fr)}
+  .ftop{grid-template-columns:1fr 1fr}
+  .gal-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gi.r2{grid-row:auto}
+  .hside{display:none}
+  .links{display:none}
+}
+@media(max-width:580px){
+  .food-grid{grid-template-columns:repeat(2,1fr)}
+  .ml-cols{grid-template-columns:1fr}
+  .sv-g{grid-template-columns:1fr}
+  .ftop{grid-template-columns:1fr}
+  .hero h1{font-size:2.7rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="brand">Bravo<b>Foods</b></a>
+  <ul class="links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Find Us</a></li>
+  </ul>
+  <a href="tel:+923158880250" class="ncta">Call Us</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hbg">
+    <img src="https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-1.jpg" id="himg" alt="Bravo Foods">
+  </div>
+  <div class="hcontent">
+    <div class="htag">★ 3.9 Rating &nbsp;·&nbsp; 1,200+ Reviews &nbsp;·&nbsp; Kamra Kalan</div>
+    <h1>Eat Well,<br>Feel <i>Bravo</i></h1>
+    <p class="hdesc">From slow-cooked pulao to sizzling BBQ and tandoori pizza, every dish at Bravo Foods is made with real ingredients and honest care.</p>
+    <div class="hbtns">
+      <a href="#menu" class="bp">Explore Menu</a>
+      <button class="bo" style="cursor:pointer" onclick="openMenu()">View Full Menu Card</button>
+    </div>
+  </div>
+  <div class="hside">
+    <div class="hpill"><div class="big">3.9★</div><div class="sm">Google</div></div>
+    <div class="hpill"><div class="big">1.2K</div><div class="sm">Reviews</div></div>
+    <div class="hpill"><div class="big">11pm</div><div class="sm">Closes</div></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ttrack">
+    <div class="titem">Chicken Pulao <span class="tdot"></span></div>
+    <div class="titem">Bravo BBQ <span class="tdot"></span></div>
+    <div class="titem">Tandoori Pizza <span class="tdot"></span></div>
+    <div class="titem">Zinger Roll Paratha <span class="tdot"></span></div>
+    <div class="titem">Chicken Biryani <span class="tdot"></span></div>
+    <div class="titem">Chicken Roast <span class="tdot"></span></div>
+    <div class="titem">Kabli Pulao <span class="tdot"></span></div>
+    <div class="titem">Krispo Deals <span class="tdot"></span></div>
+    <div class="titem">Zarda &amp; Kheer <span class="tdot"></span></div>
+    <div class="titem">Chicken Malai Boti <span class="tdot"></span></div>
+    <div class="titem">Russian Salad <span class="tdot"></span></div>
+    <div class="titem">Hot Wings <span class="tdot"></span></div>
+    <div class="titem">Chicken Pulao <span class="tdot"></span></div>
+    <div class="titem">Bravo BBQ <span class="tdot"></span></div>
+    <div class="titem">Tandoori Pizza <span class="tdot"></span></div>
+    <div class="titem">Zinger Roll Paratha <span class="tdot"></span></div>
+    <div class="titem">Chicken Biryani <span class="tdot"></span></div>
+    <div class="titem">Chicken Roast <span class="tdot"></span></div>
+    <div class="titem">Kabli Pulao <span class="tdot"></span></div>
+    <div class="titem">Krispo Deals <span class="tdot"></span></div>
+    <div class="titem">Zarda &amp; Kheer <span class="tdot"></span></div>
+    <div class="titem">Chicken Malai Boti <span class="tdot"></span></div>
+    <div class="titem">Russian Salad <span class="tdot"></span></div>
+    <div class="titem">Hot Wings <span class="tdot"></span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="sec sec-w" id="about">
+  <div class="about-g">
+    <div class="about-imgs rv">
+      <img class="ai-tall" src="https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-3.jpg" alt="Bravo Foods">
+      <img class="ai-sq" src="https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-4.jpg" alt="Food">
+      <img class="ai-sq" src="https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-5.jpg" alt="Dish">
+      <div class="rpill">
+        <div class="rn">3.9</div>
+        <div class="ri"><div class="rs">★★★★☆</div><div class="rl">1,159 Reviews</div></div>
+      </div>
+    </div>
+    <div class="about-text rv">
+      <span class="ey">Who We Are</span>
+      <h2 class="h2">Good Food, Genuine <i>Hospitality</i></h2>
+      <p>Bravo Foods sits in the basement of Al-Madina Shopping Mall, Kamra Kalan. It started as a small pulao and kabab spot and grew into one of the area's most visited restaurants because the food has always been cooked with care and served without compromise.</p>
+      <p>The menu runs from traditional slow-cooked pulao to crispy Bravo Krispo, fresh salads, BBQ platters, and homestyle desserts. Something for everyone at a price that makes sense.</p>
+      <div class="feats">
+        <div class="fi"><div class="fic">🍽️</div><div class="fit"><strong>All You Can Eat</strong><span>Unlimited deals daily</span></div></div>
+        <div class="fi"><div class="fic">📶</div><div class="fit"><strong>Free Wi-Fi</strong><span>Stay connected</span></div></div>
+        <div class="fi"><div class="fic">🛵</div><div class="fit"><strong>Home Delivery</strong><span>Contactless option available</span></div></div>
+        <div class="fi"><div class="fic">✅</div><div class="fit"><strong>100% Halal</strong><span>Certified and organic</span></div></div>
+        <div class="fi"><div class="fic">👨‍👩‍👧</div><div class="fit"><strong>Family Friendly</strong><span>Kids menu and high chairs</span></div></div>
+        <div class="fi"><div class="fic">📅</div><div class="fit"><strong>Reservations</strong><span>Walk-in and bookings</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="sec" id="menu">
+  <div class="menu-top">
+    <div class="rv">
+      <span class="ey">What We Serve</span>
+      <h2 class="h2">Our Food, <i>Your Choice</i></h2>
+    </div>
+    <button class="menu-btn rv" onclick="openMenu()">View Full Menu Card →</button>
+  </div>
+
+  <!-- food photos only, no names, no prices -->
+  <div class="food-grid rv">
+    <div class="fc"><img src="https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-2.jpg" alt="Food"></div>
+    <div class="fc"><img src="https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-6.jpg" alt="Food"></div>
+    <div class="fc"><img src="https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-7.jpg" alt="Food"></div>
+    <div class="fc"><img src="https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-8.jpg" alt="Food"></div>
+    <div class="fc"><img src="https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-9.jpg" alt="Food"></div>
+    <div class="fc"><img src="https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-10.jpg" alt="Food"></div>
+    <div class="fc"><img src="https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-1.jpg" alt="Food"></div>
+    <div class="fc"><img src="https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-3.jpg" alt="Food"></div>
+  </div>
+
+  <!-- menu item names as a clean list, no prices -->
+  <div class="menu-list-wrap rv">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:1rem">
+
+      <div>
+        <div class="ml-head"><i>Chicken Pulao</i></div>
+        <div style="display:flex;flex-direction:column">
+          <div class="ml-item">Chicken Pulao Single</div>
+          <div class="ml-item">Chicken Pulao Single with Choice Piece</div>
+          <div class="ml-item">Chicken Pulao Single without Kabab</div>
+          <div class="ml-item">Chicken Pulao Single without Kabab (Choice Piece)</div>
+          <div class="ml-item">Chicken Pulao Special</div>
+          <div class="ml-item">Chicken Pulao Special Choice Piece</div>
+          <div class="ml-item">Chicken Pulao Special without Kabab</div>
+          <div class="ml-item">Chicken Pulao Special without Kabab (Choice Piece)</div>
+          <div class="ml-item">Pulao Kabab</div>
+          <div class="ml-item">Simple Pulao</div>
+          <div class="ml-item">Shami Kabab (Per Dozen)</div>
+          <div class="ml-item">Chicken Piece 1/8</div>
+        </div>
+        <div class="ml-head" style="margin-top:1.8rem"><i>Chicken Biryani</i></div>
+        <div style="display:flex;flex-direction:column">
+          <div class="ml-item">Chicken Biryani</div>
+          <div class="ml-item">Special Biryani</div>
+        </div>
+        <div class="ml-head" style="margin-top:1.8rem"><i>Chicken Roast</i></div>
+        <div style="display:flex;flex-direction:column">
+          <div class="ml-item">Chicken Roast Full</div>
+          <div class="ml-item">Chicken Roast Half</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="ml-head"><i>Bravo Traditional</i></div>
+        <div style="display:flex;flex-direction:column">
+          <div class="ml-item">Chicken White Karahi</div>
+          <div class="ml-item">Chicken White Karahi Boneless</div>
+          <div class="ml-item">Chicken White Polis Handi</div>
+          <div class="ml-item">Chicken White Polis Handi Boneless</div>
+          <div class="ml-item">Chicken Karahi</div>
+          <div class="ml-item">Chicken Polis Handi</div>
+          <div class="ml-item">Chicken Handi Boneless</div>
+          <div class="ml-item">Daal Maash</div>
+          <div class="ml-item">Roti / Naan</div>
+          <div class="ml-item">Roti Puri Bread</div>
+        </div>
+        <div class="ml-head" style="margin-top:1.8rem"><i>Bravo BBQ</i></div>
+        <div style="display:flex;flex-direction:column">
+          <div class="ml-item">Chicken Malai Boti (6 Pcs)</div>
+          <div class="ml-item">Chicken Tikka Boti (4 Pcs)</div>
+          <div class="ml-item">Chicken Seekh Kabab (4 Pcs)</div>
+          <div class="ml-item">Chicken Tikka Leg Piece</div>
+          <div class="ml-item">Chicken Tikka Chest Piece</div>
+          <div class="ml-item">Regular Platter</div>
+          <div class="ml-item">Family Platter</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="ml-head"><i>Bravo Krispo</i></div>
+        <div style="display:flex;flex-direction:column">
+          <div class="ml-item">Zinger Burger</div>
+          <div class="ml-item">Chicken Burger</div>
+          <div class="ml-item">Chicken Tikka Burger</div>
+          <div class="ml-item">Egg Shami Burger</div>
+          <div class="ml-item">Chicken Shawarma / Roll Paratha</div>
+          <div class="ml-item">Zinger Shawarma / Roll Paratha</div>
+          <div class="ml-item">French Fries</div>
+          <div class="ml-item">Chicken Broast (Piece / Half / Full)</div>
+          <div class="ml-item">Hot Wings</div>
+          <div class="ml-item">Hot Shots</div>
+        </div>
+        <div class="ml-head" style="margin-top:1.8rem"><i>Krispo Deals</i></div>
+        <div style="display:flex;flex-direction:column">
+          <div class="ml-item">Deal 1 — Zinger Burger + Fries + Drink</div>
+          <div class="ml-item">Deal 2 — Chicken Burger + Fries + Drink</div>
+          <div class="ml-item">Deal 3 — 2 Zinger Burgers + 6 Wings + Fries + Drink</div>
+          <div class="ml-item">Deal 4 — 4 Zinger Burgers + 12 Hotshots + Fries + Drink</div>
+        </div>
+        <div class="ml-head" style="margin-top:1.8rem"><i>Sweets &amp; Extras</i></div>
+        <div style="display:flex;flex-direction:column">
+          <div class="ml-item">Zarda</div>
+          <div class="ml-item">Special Kheer</div>
+          <div class="ml-item">Ice Cream Fruit Chaat</div>
+          <div class="ml-item">Russian Salad</div>
+          <div class="ml-item">Mix Fruit Salad</div>
+          <div class="ml-item">Extra Raita</div>
+          <div class="ml-item">Extra Salad</div>
+          <div class="ml-item">Ketchup</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec sec-w" id="gallery">
+  <span class="ey rv">Photos</span>
+  <h2 class="h2 rv">A Glimpse of <i>Bravo Foods</i></h2>
+  <div class="gal-grid">
+    <div class="gi r2 rv" onclick="lb('https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-1.jpg')"><img src="https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-1.jpg" alt=""></div>
+    <div class="gi rv" onclick="lb('https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-3.jpg')"><img src="https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-3.jpg" alt=""></div>
+    <div class="gi rv" onclick="lb('https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-4.jpg')"><img src="https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-4.jpg" alt=""></div>
+    <div class="gi rv" onclick="lb('https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-5.jpg')"><img src="https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-5.jpg" alt=""></div>
+    <div class="gi rv" onclick="lb('https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-6.jpg')"><img src="https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-6.jpg" alt=""></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec sec-m">
+  <span class="ey rv">Why Visit Us</span>
+  <h2 class="h2 rv">More Than a <i>Meal</i></h2>
+  <div class="sv-g">
+    <div class="sv rv"><span class="si">🍽️</span><h4>All You Can Eat</h4><p>Unlimited dining with special daily deals for every appetite.</p></div>
+    <div class="sv rv"><span class="si">♿</span><h4>Fully Accessible</h4><p>Wheelchair friendly entrance, seating, and nearby parking.</p></div>
+    <div class="sv rv"><span class="si">👶</span><h4>Family Oriented</h4><p>Kids menu, high chairs, and a warm separate family area.</p></div>
+    <div class="sv rv"><span class="si">💳</span><h4>Easy Payments</h4><p>Credit cards, debit cards, and NFC mobile payments accepted.</p></div>
+    <div class="sv rv"><span class="si">📅</span><h4>Reservations</h4><p>Book ahead for lunch, dinner, or brunch. Catering available too.</p></div>
+    <div class="sv rv"><span class="si">🛵</span><h4>Home Delivery</h4><p>Order from home and get fresh food delivered to your door.</p></div>
+    <div class="sv rv"><span class="si">🌿</span><h4>Halal &amp; Organic</h4><p>Certified halal throughout. Organic options on the menu.</p></div>
+    <div class="sv rv"><span class="si">☕</span><h4>Coffee &amp; Tea</h4><p>A proper brew to go alongside your food or to end your meal.</p></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec sec-w" id="reviews">
+  <div class="rev-top">
+    <div class="rv"><span class="ey">Guest Feedback</span><h2 class="h2">What People <i>Say</i></h2></div>
+    <div class="rscore rv"><div class="rbig">3.9</div><div class="rdet"><div class="rstar">★★★★☆</div><p>Based on 1,159 reviews</p></div></div>
+  </div>
+  <div class="rev-grid">
+    <div class="rc rv"><div class="rcs">★★★★★</div><p class="rct">Good for repeat visits. The food tastes just like home cooking and the delivery option is a real convenience.</p><div class="rav"><div class="ravic">M</div><div><div class="ravn">Muhammad Mumtaz</div><div class="ravs">Google Review</div></div></div></div>
+    <div class="rc rv"><div class="rcs">★★★★★</div><p class="rct">Chicken Ginger with Naan and Raita was an easy 5 out of 5. The food was absolutely delicious and the atmosphere was calm and pleasant. Highly recommended.</p><div class="rav"><div class="ravic">J</div><div><div class="ravn">Javed Ullah MGI</div><div class="ravs">Google Review</div></div></div></div>
+    <div class="rc rv"><div class="rcs">★★★★☆</div><p class="rct">So many delicious pizzas and hot shots in a good environment. They have a separate family hall which is a nice touch for groups and families.</p><div class="rav"><div class="ravic">A</div><div><div class="ravn">Ahtisham Sipra</div><div class="ravs">Google Review</div></div></div></div>
+    <div class="rc rv"><div class="rcs">★★★★☆</div><p class="rct">Overall the food is very good and I am always happy to visit. The atmosphere is calm and the staff are cooperative. A solid choice in Kamra.</p><div class="rav"><div class="ravic">H</div><div><div class="ravn">Hamza Kashif</div><div class="ravs">Google Review</div></div></div></div>
+    <div class="rc rv"><div class="rcs">★★★★☆</div><p class="rct">The cold drinks were genuinely cold and the Mint Margarita was awesome. Staff very cooperative and the basement setting works better than expected.</p><div class="rav"><div class="ravic">A</div><div><div class="ravn">Abrar Aziz</div><div class="ravs">Google Review</div></div></div></div>
+    <div class="rc rv"><div class="rcs">★★★★★</div><p class="rct">Better than many places in this area. Food is delicious and the price is very reasonable. Always a reliable choice when you are in Kamra Kalan.</p><div class="rav"><div class="ravic">G</div><div><div class="ravn">Google Reviewer</div><div class="ravs">Google Review</div></div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT DARK -->
+<section class="sec sec-d" id="contact">
+  <div class="rv" style="margin-bottom:2.6rem"><span class="ey ey-l">Hours &amp; Contact</span><h2 class="h2 h2-l">Come Visit <i>Us</i></h2></div>
+  <div class="info-g">
+    <div class="ic rv">
+      <span class="icn">📍</span>
+      <h3>Address</h3>
+      <p>Al-Madina Shopping Mall<br>Basement Floor<br>Qutba Chowk, Kamra Cantt<br>Kamra Kalan 43570, Pakistan</p>
+    </div>
+    <div class="ic rv">
+      <span class="icn">🕐</span>
+      <h3>Opening Hours</h3>
+      <div class="hrows">
+        <div class="hr"><span>Monday</span><span>10:30 AM — 11:00 PM</span></div>
+        <div class="hr"><span>Tuesday</span><span>10:30 AM — 11:00 PM</span></div>
+        <div class="hr"><span>Wednesday</span><span>10:30 AM — 11:00 PM</span></div>
+        <div class="hr"><span>Thursday</span><span>10:30 AM — 11:00 PM</span></div>
+        <div class="hr"><span>Friday</span><span>10:30 AM — 11:00 PM</span></div>
+        <div class="hr"><span>Saturday</span><span>10:30 AM — 11:00 PM</span></div>
+        <div class="hr"><span>Sunday</span><span>10:30 AM — 11:00 PM</span></div>
+      </div>
+      <div class="opill"><span class="odot"></span> Open Now</div>
+    </div>
+    <div class="ic rv">
+      <span class="icn">📞</span>
+      <h3>Contact</h3>
+      <p><a href="tel:+920572642277">057-2642277</a></p>
+      <p style="margin-top:.6rem"><a href="tel:+923158880250">0315-8880250</a></p>
+      <p style="margin-top:1rem"><a href="https://www.facebook.com/BravoFoodsKamra" target="_blank">BravoFoodsKamra on Facebook</a></p>
+      <p style="margin-top:.5rem"><a href="https://www.instagram.com/BravoFoodsKamra" target="_blank">BravoFoodsKamra on Instagram</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="sec sec-w">
+  <span class="ey rv">Location</span>
+  <h2 class="h2 rv">Find Us on the <i>Map</i></h2>
+  <div class="mwrap rv">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d285.27307664575!2d72.4356155!3d33.8679257!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38df1c19bcea2d41%3A0xd99ed991947855f2!2sBravo%20Foods%20Kamra!5e0!3m2!1sen!2s!4v1766131287805!5m2!1sen!2s" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="mside">
+      <div class="md"><h4>Address</h4><p>Al-Madina Shopping Mall<br>Basement, Qutba Chowk<br>Kamra Cantt, 43570</p></div>
+      <div class="md"><h4>Phone</h4><p><a href="tel:+920572642277">057-2642277</a><br><a href="tel:+923158880250">0315-8880250</a></p></div>
+      <div class="md"><h4>Parking</h4><p>Free street parking and a free parking lot nearby.</p></div>
+      <a href="https://maps.google.com/?q=Bravo+Foods+Kamra" target="_blank" class="mdir">Get Directions</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ftop">
+    <div class="fb">
+      <a href="#" class="brand">Bravo<b style="color:var(--o)">Foods</b></a>
+      <p>Kamra Kalan's go-to restaurant. Real food, real care, a place worth coming back to every time.</p>
+    </div>
+    <div class="fc2">
+      <h4>Menu</h4>
+      <ul>
+        <li><a href="#menu">Chicken Pulao</a></li>
+        <li><a href="#menu">Bravo BBQ</a></li>
+        <li><a href="#menu">Bravo Krispo</a></li>
+        <li><a href="#menu">Biryani &amp; Roast</a></li>
+        <li><a href="#menu">Sweets &amp; Salads</a></li>
+      </ul>
+    </div>
+    <div class="fc2">
+      <h4>Information</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Opening Hours</a></li>
+      </ul>
+    </div>
+    <div class="fc2">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+920572642277">057-2642277</a></li>
+        <li><a href="tel:+923158880250">0315-8880250</a></li>
+        <li><a href="https://facebook.com/BravoFoodsKamra" target="_blank">Facebook</a></li>
+        <li><a href="#">Al-Madina Mall, Basement</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbot">
+    <p>© 2025 Bravo Foods Kamra. All rights reserved.</p>
+    <div class="srow">
+      <a href="https://facebook.com/BravoFoodsKamra" target="_blank" class="sb">f</a>
+      <a href="tel:+923158880250" class="sb">☎</a>
+    </div>
+  </div>
+</footer>
+
+<!-- MENU OVERLAY -->
+<div class="movl" id="movl">
+  <div class="movl-bg" onclick="closeMenu()"></div>
+  <div class="movl-box">
+    <button class="movl-close" onclick="closeMenu()">✕</button>
+    <div class="movl-label">Bravo Foods — Full Menu Card</div>
+    <div class="movl-imgs">
+      <img src="/mnt/user-data/uploads/1780977194522_image.png" alt="Bravo Foods Menu Page 1" onerror="this.src='https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-2.jpg'">
+      <img src="/mnt/user-data/uploads/1780977243599_image.png" alt="Bravo Foods Menu Page 2" onerror="this.src='https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-6.jpg'">
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" onclick="closeLb()">
+  <button class="lbc">✕</button>
+  <img id="lbimg" src="" alt="">
+</div>
+
+<script>
+// Nav scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('up',scrollY>40)
+})
+
+// Reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting) setTimeout(()=>e.target.classList.add('in'),i*70)
+  })
+},{threshold:.1})
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el))
+
+// Hero image cycle
+const imgs=['1','2','3','4','5'].map(n=>`https://cdn.restaurants-us.com/bravofoodskamra/36679-albums-${n}.jpg`)
+let ci=0
+const hi=document.getElementById('himg')
+setInterval(()=>{
+  hi.style.opacity='0'
+  hi.style.transition='opacity .9s ease'
+  setTimeout(()=>{
+    ci=(ci+1)%imgs.length
+    hi.src=imgs[ci]
+    hi.style.opacity='0.5'
+  },700)
+},6000)
+
+// Menu overlay
+function openMenu(){
+  document.getElementById('movl').classList.add('open')
+  document.body.style.overflow='hidden'
+}
+function closeMenu(){
+  document.getElementById('movl').classList.remove('open')
+  document.body.style.overflow=''
+}
+
+// Lightbox
+function lb(src){
+  document.getElementById('lbimg').src=src
+  document.getElementById('lb').classList.add('open')
+  document.body.style.overflow='hidden'
+}
+function closeLb(){
+  document.getElementById('lb').classList.remove('open')
+  document.body.style.overflow=''
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeMenu();closeLb()}
+})
+</script>
+</body>
+</html>
